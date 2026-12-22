@@ -347,6 +347,7 @@ valid_months = df["next_review_months"].dropna().astype(int)
 if not valid_months.empty:
     min_m, max_m = valid_months.min(), valid_months.max()
     rng = st.slider("Months until review", min_m, max_m, (min_m, max_m))
+    st.write(df[df["next_review_months"].isna()]) 
     df = df[
         df["next_review_months"].notna()
         & (df["next_review_months"].astype("Int64") >= rng[0])
