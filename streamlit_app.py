@@ -349,8 +349,8 @@ if not valid_months.empty:
     rng = st.slider("Months until review", min_m, max_m, (min_m, max_m))
     df = df[
         df["next_review_months"].notna()
-        & (df["next_review_months"].astype(int) >= rng[0])
-        & (df["next_review_months"].astype(int) <= rng[1])
+        & (df["next_review_months"].astype("Int64") >= rng[0])
+        & (df["next_review_months"].astype("Int64") <= rng[1])
     ]
 
 only_link_issues = st.checkbox("Only show measures with broken or unverified links")
